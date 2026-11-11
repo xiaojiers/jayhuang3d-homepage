@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黄杰的研究笔记草稿。">
+  <title>研究笔记 · 黄杰</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="notes-page">
+  <div class="page">
+    <header class="site-header">
+      <a class="back-home" href="index.html" data-en="← Homepage">← 个人主页</a>
+      <button class="language-toggle" type="button" data-language-toggle hidden aria-label="Switch to English">English</button>
+    </header>
+    <main class="reading">
+      <header class="reading-header">
+        <h1 data-en="Notes along the way">边做边记</h1>
+        <p data-en="A place to think out loud about 3D assets, scenes, and embodied simulation. These draft notes are organized from public project materials.">研究里的一些问题，先写下来慢慢想。这里是围绕公开项目资料整理的笔记草稿。</p>
+        <ol class="reading-index">
+          <li><a href="#physical" data-en="Beyond looking real">仿真可用，不止是看起来真实</a></li>
+          <li><a href="#scenes" data-en="From capture to task scene">真实重建如何成为任务场景</a></li>
+          <li><a href="#agents" data-en="When is cooperation complete?">多智能体协作，如何判断完成</a></li>
+        </ol>
+      </header>
+
+      <article class="note-article" id="physical">
+        <p class="draft-label" data-en="3D assets · Draft note">三维资产 · 研究笔记草稿</p>
+        <h2 data-en="Beyond looking real">仿真可用，不止是看起来真实</h2>
+        <p data-en="A visually convincing 3D model is only a starting point. A simulation environment also needs to know its parts, scale, materials, and how those parts move.">一个外观逼真的三维模型只是起点。仿真环境还需要知道它由哪些部件组成、尺寸是否合理、材料如何定义，以及部件之间如何运动。</p>
+        <p data-en="This is the question behind PhysX-CoT. Structured intermediate representations connect part semantics, spatial relations, and geometry, so a generated asset carries more than surface appearance.">这是 PhysX-CoT 关注的问题。通过结构化的中间表示，将部件语义、空间关系与几何生成连接起来，让生成结果携带外观之外的信息。</p>
+        <p data-en="A useful evaluation asks separately whether the geometry is coherent, the parts are meaningful, and the asset behaves sensibly in the target simulator. A good rendering alone cannot answer all three.">一个有用的评估需要分别追问：几何是否一致，部件划分是否有意义，资产进入目标仿真器后是否表现合理。一张好看的渲染图，不能独自回答这些问题。</p>
+        <p class="note-source"><a href="https://arxiv.org/abs/2608.08053" target="_blank" rel="noopener" data-en="Read the PhysX-CoT preprint →">阅读 PhysX-CoT 预印本 →</a></p>
+      </article>
+
+      <article class="note-article" id="scenes">
+        <p class="draft-label" data-en="Scene generation · Draft note">场景生成 · 研究笔记草稿</p>
+        <h2 data-en="From capture to task scene">真实重建如何成为任务场景</h2>
+        <p data-en="A reconstruction preserves evidence of an existing place. A task environment has a different job: it needs objects, interactions, initial conditions, and a way to decide whether the task has finished.">重建保留了真实场所的空间证据。任务环境还要解决另一组问题：需要什么物体、允许哪些交互、初始条件是什么，以及如何判断任务结束。</p>
+        <p data-en="Lingjing-AnyScene starts with a captured world rather than an empty scene. A task instruction guides asset generation and placement; geometric and physical checks provide feedback for revision.">Lingjing-AnyScene 从已有的真实重建出发，而不是从空白场景开始。任务指令引导资产生成与部署，几何和物理检查为修订提供反馈。</p>
+        <p data-en="Adding objects to an image is different from delivering a scene that can run. Placement, collision checks, and export need to refer to the same scene state so that the delivered environment matches what was verified.">关键区别在于，往图像里添加物体，与交付一个能够运行的场景，是不同的事情。放置、碰撞检查和导出需要对应同一个场景状态，才能让交付结果与验证结果一致。</p>
+        <p class="note-source"><a href="https://lingjing-sim.com/#anyscene" target="_blank" rel="noopener" data-en="Explore the AnyScene cases →">查看 AnyScene 案例 →</a></p>
+      </article>
+
+      <article class="note-article" id="agents">
+        <p class="draft-label" data-en="Embodied simulation · Draft note">具身仿真 · 研究笔记草稿</p>
+        <h2 data-en="When is cooperation complete?">多智能体协作，如何判断完成</h2>
+        <p data-en="An agent saying “done” is not the same as a task being complete. In a shared environment, success should be determined by the world state and the conditions defined for the mission.">智能体说“完成了”，不等于任务真的完成。在共享环境中，任务是否成功应由世界状态与预先定义的任务条件共同决定。</p>
+        <p data-en="Lingjing connects different embodiments and simulation backends through shared infrastructure, making observation, communication, and execution inspectable as parts of one mission.">Lingjing 将不同载具和仿真后端连接到共享基础设施中，让观测、通信与执行能够作为同一次任务的不同阶段进行检查。</p>
+        <p data-en="This makes failures more informative. Was the target missed, was a location misunderstood, or did the handoff fail? A useful benchmark needs enough process evidence to distinguish these cases.">这样的评测也能让失败更有信息量：是目标没有被发现、位置被误解，还是交接没有成功？除了最终成败，还需要保留足够的过程证据，区分这些不同原因。</p>
+        <p class="note-source"><a href="https://arxiv.org/abs/2608.08045" target="_blank" rel="noopener" data-en="Read the Lingjing preprint →">阅读 Lingjing 预印本 →</a></p>
+      </article>
+      <a class="back-link" href="index.html" data-en="← Back to the homepage">← 返回个人主页</a>
+    </main>
+    <footer class="site-footer"><p>© <span data-year>2026</span> Jie Huang</p><a href="mailto:huangjie241@mails.ucas.ac.cn">huangjie241@mails.ucas.ac.cn</a></footer>
+  </div>
+</body>
+</html>

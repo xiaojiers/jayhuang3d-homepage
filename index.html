@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黄杰，中国科学院大学硕士研究生。研究兴趣包括三维生成、物理推理与具身智能。">
+  <title>黄杰 · Jie Huang</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#about" data-en="Skip to content">跳到正文</a>
+  <div class="page">
+    <header class="site-header">
+      <nav aria-label="主导航" data-aria-en="Main navigation">
+        <a href="#about" data-en="About">关于</a>
+        <a href="#research" data-en="Research">研究</a>
+        <a href="#notes" data-en="Notes">笔记</a>
+        <a href="#education" data-en="Education">教育</a>
+      </nav>
+      <button class="language-toggle" type="button" data-language-toggle hidden aria-label="Switch to English">English</button>
+    </header>
+
+    <main>
+      <section class="profile" id="about" aria-labelledby="name">
+        <div class="profile-name">
+          <h1 id="name"><span data-en="Jie Huang">黄杰</span><span class="other-name" data-en="黄杰">Jie Huang</span></h1>
+          <p class="affiliation" data-en="A master’s student at UCAS, exploring the world in 3D.">在国科大读研，也在探索三维世界。</p>
+        </div>
+        <a class="portrait-link" href="mailto:huangjie241@mails.ucas.ac.cn" aria-label="给黄杰发邮件" data-aria-en="Email Jie Huang">
+          <img class="portrait" src="assets/portrait-illustrated.webp" alt="黄杰微笑的油画风格头像" data-alt-en="An oil-painted portrait of Jie Huang smiling" width="768" height="768" fetchpriority="high">
+          <span class="portrait-note" data-en="Say hello ↗">来打个招呼 ↗</span>
+        </a>
+        <div class="biography">
+          <p data-en="Hi, I’m Jie! I’m studying Signal and Information Processing at the University of Chinese Academy of Sciences, based at the Aerospace Information Research Institute. Before that, I studied at China University of Geosciences, Wuhan.">你好，我是黄杰！目前在中国科学院大学、空天信息创新研究院读信号与信息处理硕士，本科就读于中国地质大学（武汉）。</p>
+          <p data-en="I’m interested in 3D generation, physical reasoning, and embodied intelligence. Lately I’ve been tinkering with assets, scenes, and simulation, trying to make generated worlds interactive. This little corner of the web is where I collect my work and notes.">我对三维生成、物理推理和具身智能感兴趣。最近常在资产、场景和仿真环境之间来回折腾，想让生成的世界变得可以交互。这个小站用来放作品、记想法，也欢迎你来交流。</p>
+          <p class="profile-links"><a href="mailto:huangjie241@mails.ucas.ac.cn">Email</a><span aria-hidden="true">/</span><a href="https://github.com/xiaojiers" target="_blank" rel="noopener">GitHub</a><span aria-hidden="true">/</span><a href="https://lingjing-sim.com/" target="_blank" rel="noopener">Lingjing</a></p>
+          <p class="email-address">huangjie241@mails.ucas.ac.cn</p>
+        </div>
+      </section>
+
+      <section class="research section" id="research" aria-labelledby="research-title">
+        <h2 id="research-title" data-en="What I’m curious about">我在研究什么</h2>
+        <p class="research-intro" data-en="What makes a generated 3D object more than something to look at? I’m interested in its structure, how it interacts with the physical world, and how it becomes part of a task. Here are a few things I’ve been working on, from individual assets to scenes and embodied agents.">生成一个三维物体之后，还会发生什么？我关心它有没有合理的结构、能不能被操作，以及如何进入一个可以执行任务的环境。下面是沿着资产、场景和具身智能体这条线做的一些工作。</p>
+        <h3 class="list-heading" data-en="Selected work">代表工作</h3>
+        <div class="publications">
+          <article class="publication">
+            <a class="publication-image" href="https://arxiv.org/abs/2608.08053" target="_blank" rel="noopener" aria-label="PhysX-CoT 论文" data-aria-en="PhysX-CoT paper">
+              <img src="assets/physical-world.webp" alt="PhysX-CoT 生成的三维资产在室内仿真场景中" data-alt-en="Generated 3D assets in an indoor simulation scene from PhysX-CoT" width="711" height="405" loading="lazy">
+            </a>
+            <div class="publication-copy">
+              <h4><a href="https://arxiv.org/abs/2608.08053" target="_blank" rel="noopener">PhysX-CoT: Structured Physical Reasoning from a Single Image to Simulation-Ready 3D Assets</a></h4>
+              <p class="publication-meta" data-en="First author · arXiv preprint, 2026">第一作者 · arXiv 预印本，2026</p>
+              <p class="publication-links"><a href="https://arxiv.org/abs/2608.08053" target="_blank" rel="noopener" data-en="paper">论文</a><span aria-hidden="true">/</span><a href="https://github.com/xiaojiers/PhysX-CoT" target="_blank" rel="noopener" data-en="code">代码</a><span aria-hidden="true">/</span><a href="assets/physical-assets.mp4" data-en="video">演示视频</a></p>
+              <p data-en="Structured reasoning connects part semantics, spatial relations, and geometry to generate simulation-ready 3D assets from a single image.">通过结构化推理连接部件语义、空间关系与几何生成，从单张图像构建适用于仿真的三维资产。</p>
+            </div>
+          </article>
+
+          <article class="publication">
+            <a class="publication-image" href="https://lingjing-sim.com/#anyscene" target="_blank" rel="noopener" aria-label="Lingjing-AnyScene 项目页" data-aria-en="Lingjing-AnyScene project page">
+              <img src="assets/task-scene.webp" alt="AnyScene 在真实重建街道上部署交通与消防资产" data-alt-en="AnyScene places traffic and fire-safety assets in a reconstructed street" width="1280" height="960" loading="lazy">
+            </a>
+            <div class="publication-copy">
+              <h4><a href="https://lingjing-sim.com/#anyscene" target="_blank" rel="noopener">Lingjing-AnyScene: Turning Real-World Captures into Simulation-Ready 3D Scenes for Embodied AI</a></h4>
+              <p class="publication-meta" data-en="First author · Research project">第一作者 · 研究项目</p>
+              <p class="publication-links"><a href="https://lingjing-sim.com/#anyscene" target="_blank" rel="noopener" data-en="project page">项目主页</a></p>
+              <p data-en="Task instructions guide asset generation, placement, and verification on real-world reconstructions, turning captures into editable, interactive scenes.">以真实重建为底座，根据任务指令生成、放置并验证资产，将视觉重建转化为可编辑、可交互的任务场景。</p>
+            </div>
+          </article>
+
+          <article class="publication">
+            <a class="publication-image" href="https://lingjing-sim.com/" target="_blank" rel="noopener" aria-label="Lingjing 项目页" data-aria-en="Lingjing project page">
+              <img src="assets/cooperation.webp" alt="Lingjing 中无人机与地面机器人协作执行巡检任务" data-alt-en="A drone and a ground robot cooperate on an inspection task in Lingjing" width="1280" height="693" loading="lazy">
+            </a>
+            <div class="publication-copy">
+              <h4><a href="https://lingjing-sim.com/" target="_blank" rel="noopener">Lingjing: A Simulation Testbed for Multi-Agent Embodied Tasks in Open-Ended Cities</a></h4>
+              <p class="publication-meta" data-en="Project lead · arXiv preprint, 2026">项目负责人 · arXiv 预印本，2026</p>
+              <p class="publication-links"><a href="https://lingjing-sim.com/" target="_blank" rel="noopener" data-en="project page">项目主页</a><span aria-hidden="true">/</span><a href="https://arxiv.org/abs/2608.08045" target="_blank" rel="noopener" data-en="paper">论文</a><span aria-hidden="true">/</span><a href="https://github.com/seanlxh/Air-Lingjing" target="_blank" rel="noopener" data-en="code">代码</a></p>
+              <p data-en="A city-scale testbed connects simulation engines and shared world state for heterogeneous embodied agents to perceive, cooperate, and act.">连接多种仿真引擎与共享世界状态，支持不同形态的具身智能体在城市任务中感知、协作与行动。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section notes-section" id="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title" data-en="A few notes along the way">边做边记</h2>
+        <p class="section-description" data-en="A place to think out loud. These drafts are organized from my project materials.">给研究过程留一点旁白。以下是围绕项目资料整理的笔记草稿。</p>
+        <ul class="note-list">
+          <li><a href="notes.html#physical" data-en="Beyond looking real">仿真可用，不止是看起来真实</a><span data-en="3D assets · Draft">三维资产 · 草稿</span></li>
+          <li><a href="notes.html#scenes" data-en="From capture to task scene">真实重建如何成为任务场景</a><span data-en="Scene generation · Draft">场景生成 · 草稿</span></li>
+          <li><a href="notes.html#agents" data-en="When is cooperation complete?">多智能体协作，如何判断完成</a><span data-en="Embodied simulation · Draft">具身仿真 · 草稿</span></li>
+        </ul>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title" data-en="Education">教育经历</h2>
+        <dl class="education-list">
+          <div><dt><time>2024.09</time>–<span data-en="present">至今</span></dt><dd><strong data-en="University of Chinese Academy of Sciences">中国科学院大学</strong><p data-en="Master’s student, Signal and Information Processing · Expected June 2027">信号与信息处理硕士研究生 · 预计 2027 年 6 月毕业</p><p data-en="Aerospace Information Research Institute, Chinese Academy of Sciences">中国科学院空天信息创新研究院</p></dd></div>
+          <div><dt>2020.09–2024.06</dt><dd><strong data-en="China University of Geosciences, Wuhan">中国地质大学（武汉）</strong><p data-en="Bachelor’s degree, Remote Sensing Science and Technology">遥感科学与技术学士</p><p data-en="Li Siguang College">李四光学院</p></dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><p class="footer-signoff" data-en="Still curious. Still tinkering.">保持好奇，继续折腾。</p><p>© <span data-year>2026</span> Jie Huang</p></div>
+      <a href="mailto:huangjie241@mails.ucas.ac.cn" data-en="Get in touch">邮件联系</a>
+    </footer>
+  </div>
+</body>
+</html>
