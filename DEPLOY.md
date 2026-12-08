@@ -2,7 +2,7 @@
 
 ## 1. 注册域名
 
-已在腾讯云购买 `jayhuang3d.cn`。购买截图显示域名处于命名审核中，发布时需在腾讯云确认审核状态。
+已在腾讯云购买 `jayhuang3d.cn`，主页已发布到 `xiaojiers/jayhuang3d-homepage` 并绑定该域名。
 
 ## 2. 发布到 GitHub Pages
 
@@ -19,17 +19,17 @@ jayhuang3d.cn
 
 ## 3. 在 DNSPod 配置解析
 
-在 DNSPod 添加以下记录：
+DNSPod 免费版限制同一主机记录的负载均衡数量。目前以下三条解析均已生效，GitHub Pages 对主域名和 `www` 的域名检查均已通过，HTTP 主页可访问：
 
 | 主机记录 | 类型 | 记录值 |
 | --- | --- | --- |
 | `@` | A | `185.199.108.153` |
 | `@` | A | `185.199.109.153` |
-| `@` | A | `185.199.110.153` |
-| `@` | A | `185.199.111.153` |
 | `www` | CNAME | `xiaojiers.github.io` |
 
-GitHub Pages 显示域名验证通过后，勾选 **Enforce HTTPS**。DNS 生效可能需要几分钟到数小时。
+线路使用默认值，TTL 可设为 `600`。GitHub 官方推荐四条 A 记录以增加冗余；当前免费套餐保留两条即可提供访问，无需为此升级套餐。
+
+GitHub Pages 已签发覆盖 `jayhuang3d.cn` 和 `www.jayhuang3d.cn` 的证书，并已开启 **Enforce HTTPS**。正式访问地址为 `https://jayhuang3d.cn/`，HTTP 访问会自动跳转到 HTTPS。
 
 ## 4. 发布前检查
 
