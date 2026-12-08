@@ -1,25 +1,22 @@
-# 发布 `jayhuang3d.cn`
+# 域名与 GitHub Pages 配置
 
-## 1. 注册域名
+个人主页使用腾讯云注册的 `jayhuang3d.cn`，由 DNSPod 解析，GitHub Pages 托管。日常内容更新见 [维护手册](MAINTENANCE.md)。
 
-已在腾讯云购买 `jayhuang3d.cn`，主页已发布到 `xiaojiers/jayhuang3d-homepage` 并绑定该域名。
+## GitHub Pages
 
-## 2. 发布到 GitHub Pages
+| 配置项 | 当前值 |
+| --- | --- |
+| 仓库 | `xiaojiers/jayhuang3d-homepage` |
+| Source | `Deploy from a branch` |
+| Branch / Folder | `main` / `/ (root)` |
+| Custom domain | `jayhuang3d.cn` |
+| Enforce HTTPS | 已开启 |
 
-1. 新建一个公开 GitHub 仓库，例如 `jayhuang3d-homepage`。
-2. 上传本目录中的 `index.html`、`notes.html`、`styles.css`、`script.js`、`CNAME` 和实际引用的六个素材：`favicon.svg`、`portrait-illustrated.webp`、`physical-world.webp`、`task-scene.webp`、`cooperation.webp`、`physical-assets.mp4`。
-3. 在仓库的 **Settings → Pages** 中选择 `Deploy from a branch`、`main` 分支和 `/ (root)` 目录。
-4. 等待 GitHub Pages 完成部署。绑定自定义域名后，默认 GitHub Pages 地址会跳转到自定义域名。
+仓库根目录的 `CNAME` 内容为 `jayhuang3d.cn`。恢复部署时检查该文件以及 [Pages 设置](https://github.com/xiaojiers/jayhuang3d-homepage/settings/pages)。
 
-仓库中的 `CNAME` 已写入：
+## DNSPod
 
-```text
-jayhuang3d.cn
-```
-
-## 3. 在 DNSPod 配置解析
-
-DNSPod 免费版限制同一主机记录的负载均衡数量。目前以下三条解析均已生效，GitHub Pages 对主域名和 `www` 的域名检查均已通过，HTTP 主页可访问：
+进入 [DNSPod 控制台](https://console.cloud.tencent.com/cns)，选择 `jayhuang3d.cn`。现有记录使用默认线路，TTL 为 600 秒。
 
 | 主机记录 | 类型 | 记录值 |
 | --- | --- | --- |
@@ -27,13 +24,26 @@ DNSPod 免费版限制同一主机记录的负载均衡数量。目前以下三�
 | `@` | A | `185.199.109.153` |
 | `www` | CNAME | `xiaojiers.github.io` |
 
-线路使用默认值，TTL 可设为 `600`。GitHub 官方推荐四条 A 记录以增加冗余；当前免费套餐保留两条即可提供访问，无需为此升级套餐。
+当前两条 A 记录已通过 Pages 验证。GitHub 推荐四条 A 记录来增加冗余，DNSPod 免费版若提示数量限制，保留上述生效配置即可。
 
-GitHub Pages 已签发覆盖 `jayhuang3d.cn` 和 `www.jayhuang3d.cn` 的证书，并已开启 **Enforce HTTPS**。正式访问地址为 `https://jayhuang3d.cn/`，HTTP 访问会自动跳转到 HTTPS。
+```powershell
+Resolve-DnsName jayhuang3d.cn -Type A
+Resolve-DnsName www.jayhuang3d.cn -Type CNAME
+```
 
-## 4. 发布前检查
+## HTTPS 与访问故障
 
-- `jayhuang3d.cn` 和 `www.jayhuang3d.cn` 都能打开主页。
-- GitHub Pages 的自定义域名显示为 `jayhuang3d.cn`。
-- HTTPS 已开启，浏览器没有证书警告。
-- 中文、英文、头像、研究图片和笔记链接均正常。
+GitHub Pages 自动签发并续期 TLS 证书。首次绑定后，`Enforce HTTPS` 最长可能等 24 小时才可用。2026 年 12 月 8 日已验证主域名 HTTPS 正常，且 HTTP 与 `www` 入口均跳转到正式地址。
+
+```powershell
+curl.exe -I https://jayhuang3d.cn/
+curl.exe -I http://jayhuang3d.cn/
+curl.exe -I https://www.jayhuang3d.cn/
+```
+
+如果出现 `NET::ERR_CERT_COMMON_NAME_INVALID`，且浏览器显示收到 `*.github.io` 的证书，先检查 Pages 中的 DNS 检查和证书状态。DNS 通过后，等待专属证书签发。如果签发持续卡住，可按 GitHub 的说明，在 Pages 设置移除自定义域名后立即重新保存 `jayhuang3d.cn`，重启证书申请。此操作可能短暂影响访问，并自动产生 `CNAME` 相关提交。完成后同步本地仓库，确认 `Enforce HTTPS` 已开启。
+
+域名到期日和续费状态在 [腾讯云域名控制台](https://console.cloud.tencent.com/domain) 查看。
+
+- [GitHub Pages 自定义域名配置](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+- [GitHub Pages HTTPS 与证书问题](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
