@@ -68,6 +68,9 @@ figcaption p { margin-top:8px; max-width:36em; }
 .comparison { grid-template-columns:minmax(240px,1fr) minmax(0,2fr); }
 .comparison p { margin-top:24px; color:var(--ink); }
 .comparison .hint { font-size:14px; color:var(--soft); }
+.comparison .originals { margin-top:8px; font-size:14px; }
+.under { gap:5px 15px; flex-wrap:wrap; }
+#sound { margin-right:auto; }
 .split { --position:41%; position:relative; user-select:none; aspect-ratio:3/2; }
 .clay,.split input { position:absolute; inset:0; }
 .clay { clip-path:inset(0 calc(100% - var(--position)) 0 0); }
