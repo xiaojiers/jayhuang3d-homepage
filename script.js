@@ -25,6 +25,11 @@
     description.content = pageIsNotes
       ? language === 'zh' ? '黄杰的研究笔记草稿：三维资产、场景生成与具身仿真。' : 'Draft research notes by Jie Huang on 3D assets, scene generation, and embodied simulation.'
       : language === 'zh' ? '黄杰，中国科学院大学硕士研究生。研究兴趣包括三维生成、物理推理与具身智能。' : 'Jie Huang is a master’s student at UCAS working on 3D generation, physical reasoning, and embodied intelligence.';
+    const work = document.querySelector('[data-work-title]');
+    if (work) {
+      document.title = language === 'zh' ? work.dataset.workTitle : work.dataset.workTitleEn;
+      description.content = language === 'zh' ? work.dataset.summary : work.dataset.summaryEn;
+    }
     for (const link of document.querySelectorAll('a[href]')) {
       const rawHref = link.getAttribute('href');
       if (rawHref.startsWith('#')) continue;
